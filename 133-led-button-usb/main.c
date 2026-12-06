@@ -19,6 +19,24 @@ void set_led(bool on)
     printf("led %s\n", on ? "on" : "off");
 }
 
+void handle_command(int command, bool *led)
+{
+    if (command == 'e')
+    {
+        *led = true;
+        set_led(true);
+    }
+    else if (command == 'd')
+    {
+        *led = false;
+        set_led(false);
+    }
+    else
+    {
+        printf("unknown command: %c\n", command);
+    }
+}
+
 int main()
 {
     stdio_init_all();
@@ -35,14 +53,18 @@ int main()
 
     while (1)
     {
-        bool current = get_button_debounce(BUTTON_PIN);
+        int command = getchar_timeout_us(0);
+        if (command != PICO_ERROR_TIMEOUT)
+        {
+            handle_command(command, &led);
+        }
 
+        bool current = get_button_debounce(BUTTON_PIN);
         if (previous == true && current == false)
         {
             led = !led;
             set_led(led);
         }
-
         previous = current;
     }
 }
