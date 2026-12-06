@@ -1,10 +1,8 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
-#include "led.h"
-#include "log.h"
-#include "device.h"
 
+const uint LED_PIN = 25;
 const uint BUTTON_PIN = 15;
 const uint DEBOUNCE_MS = 20;
 
@@ -15,41 +13,24 @@ bool get_button_debounce(uint pin)
     return state && gpio_get(pin);
 }
 
-void handle_command(int command)
+void set_led(bool on)
 {
-    if (command == 'e')
-    {
-        led_set(true);
-        LOG_INF("led on\n");
-    }
-    else if (command == 'd')
-    {
-        led_set(false);
-        LOG_INF("led off\n");
-    }
-    else if (command == 'v')
-    {
-        log_version();
-    }
-    else if (command == 'i')
-    {
-        device_info();
-    }
-    else
-    {
-        LOG_ERR("unknown command: %c\n", command);
-    }
+    gpio_put(LED_PIN, on);
+    printf("led %s\n", on ? "on" : "off");
 }
 
 int main()
 {
     stdio_init_all();
-    led_init();
+
+    gpio_init(LED_PIN);
+    gpio_set_dir(LED_PIN, GPIO_OUT);
 
     gpio_init(BUTTON_PIN);
     gpio_set_dir(BUTTON_PIN, GPIO_IN);
     gpio_pull_up(BUTTON_PIN);
 
+    bool led = false;
     bool previous = false;
 
     while (1)
@@ -58,20 +39,10 @@ int main()
 
         if (previous == true && current == false)
         {
-            led_toggle();
-            LOG_INF("led %s\n", led_is_on() ? "on" : "off");
+            led = !led;
+            set_led(led);
         }
 
         previous = current;
-
-        int command = getchar_timeout_us(0);
-
-        if (command == PICO_ERROR_TIMEOUT)
-        {
-            continue;
-        }
-
-        LOG_DBG("got %c\n", command);
-        handle_command(command);
     }
 }
