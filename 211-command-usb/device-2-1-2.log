@@ -1,0 +1,17 @@
+задание: 2.1.2
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-09-14T19:05:00
+   0.000 --> enable
+   0.050 <-- led on
+   1.000 --> disable
+   1.050 <-- led off
+   2.000 --> info
+   2.100 <-- project: 211-command-usb
+   3.000 --> ping
+   3.100 <-- pong
+   4.000 --> nosuchcommand
+   4.100 <-- err handle_command:47 unknown command: nosuchcommand
+итог: отправлено команд 5, принято строк 8

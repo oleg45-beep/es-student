@@ -1,0 +1,28 @@
+задание: 2.1.4
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-09-14T19:15:00
+   0.000 --> fw_info
+   0.050 <-- object          address     value
+   0.050 <-- main            0x10000329  0xb5f0
+   0.050 <-- fw_info         0x1000069d  0x4b3b
+   0.050 <-- commands        0x10007b84
+   0.050 <-- data_variable   0x20000f40  101
+   0.050 <-- bss_variable    0x20001f0c  1
+   0.050 <-- stack_variable  0x20041f7c  1946
+   0.050 <-- heap_variable   0x20002408  1951
+   1.000 --> fw_info
+   1.050 <-- main            0x10000329  0xb5f0
+   1.050 <-- data_variable   0x20000f40  102
+   1.050 <-- bss_variable    0x20001f0c  2
+   1.050 <-- stack_variable  0x20041f7c  1946
+   1.050 <-- heap_variable   0x20002408  1951
+   2.000 --> fw_info
+   2.050 <-- main            0x10000329  0xb5f0
+   2.050 <-- data_variable   0x20000f40  103
+   2.050 <-- bss_variable    0x20001f0c  3
+   2.050 <-- stack_variable  0x20041f7c  1946
+   2.050 <-- heap_variable   0x20002408  1951
+итог: отправлено команд 3, принято строк 21

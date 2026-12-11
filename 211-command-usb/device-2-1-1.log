@@ -1,0 +1,22 @@
+задание: 2.1.1
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-09-14T19:00:00
+   0.000 --> enable
+   0.138 <-- enable
+   0.138 <-- dbg read_line:67 got enable
+   0.138 <-- inf handle_command:30 led on
+   2.154 --> disable
+   2.299 <-- disable
+   2.300 <-- dbg read_line:67 got disable
+   2.300 <-- inf handle_command:35 led off
+   4.312 --> info
+   4.400 <-- info
+   4.401 <-- project: 211-command-usb
+   4.402 <-- pico-sdk: 2.3.0
+   6.418 --> nosuchcommand
+   6.681 <-- nosuchcommand
+   6.682 <-- err handle_command:47 unknown command: nosuchcommand
+итог: отправлено команд 4, принято строк 17
