@@ -13,6 +13,13 @@
 char line[LINE_SIZE];
 uint line_length = 0;
 
+// Исправление: добавлена функция подавления дребезга
+bool get_button_debounce(uint pin) {
+    bool state = gpio_get(pin);
+    sleep_ms(20);
+    return state && gpio_get(pin);
+}
+
 void cmd_enable(void) { led_set(true); LOG_INF("led on\n"); }
 void cmd_disable(void) { led_set(false); LOG_INF("led off\n"); }
 void cmd_info(void) { device_info(); }
@@ -73,6 +80,7 @@ void read_line(void) {
 int main() {
     stdio_init_all();
     led_init();
+    
     gpio_init(15);
     gpio_set_dir(15, GPIO_IN);
     gpio_pull_up(15);
@@ -81,7 +89,7 @@ int main() {
     while (1) {
         read_line();
         
-        bool cur = get_button_debounce(15); // не забудь эту функцию
+        bool cur = get_button_debounce(15);
         if (prev && !cur) {
             led_toggle();
             LOG_INF("led %s\n", led_is_on() ? "on" : "off");

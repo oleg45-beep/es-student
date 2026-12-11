@@ -10,6 +10,8 @@
 #include "device.h"
 #include "hardware/gpio.h"
 
+int main(void);
+
 extern char __flash_binary_start;
 extern char __flash_binary_end;
 extern char __boot2_start__;
