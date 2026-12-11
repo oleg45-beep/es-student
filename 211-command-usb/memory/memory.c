@@ -64,12 +64,14 @@ void fw_info(void) {
     data_variable++;
     bss_variable++;
 
-    const uint32_t *main_code = (const uint32_t *)((uintptr_t)main & ~1u);
-    const uint32_t *fw_code = (const uint32_t *)((uintptr_t)fw_info & ~1u);
+    const uint16_t *main_code = (const uint16_t *)((uintptr_t)main & ~1u);
+    const uint16_t *fw_code = (const uint16_t *)((uintptr_t)fw_info & ~1u);
     
     uint32_t stack_variable = 1946;
     uint32_t *heap_variable = malloc(sizeof(uint32_t));
-    if (heap_variable) *heap_variable = 1951;
+    if (heap_variable != NULL) {
+        *heap_variable = 1951;
+    }
 
     printf("object          address     value\n");
     printf("main            0x%08x  0x%04x\n", (unsigned)(uintptr_t)main, (unsigned)*main_code);
@@ -85,7 +87,9 @@ void fw_info(void) {
     printf("stack_variable  0x%08x  %u\n", (unsigned)(uintptr_t)&stack_variable, stack_variable);
     printf("heap_variable   0x%08x  %u\n", (unsigned)(uintptr_t)heap_variable, *heap_variable);
 
-    free(heap_variable);
+    if (heap_variable != NULL) {
+        free(heap_variable);
+    }
 }
 
 void boot_info(void) {
