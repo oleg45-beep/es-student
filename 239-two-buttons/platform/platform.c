@@ -18,6 +18,9 @@ void platform_init(void) {
 void platform_led_set(bool on) { gpio_put(LED_PIN, on); }
 // Вторая кнопка: вывод PLATFORM_BUTTON_PERIOD на пине 14
 void platform_button_read_dummy(void) {}
+bool platform_button_read_period(void) {
+    return !gpio_get(BUTTON_PERIOD_PIN); // PLATFORM_BUTTON_PERIOD
+}
 bool platform_button_read(platform_button_t button) {
     if (button == PLATFORM_BUTTON_LED) return !gpio_get(BUTTON_LED_PIN);
     else return !gpio_get(BUTTON_PERIOD_PIN); // вывод второй кнопки
