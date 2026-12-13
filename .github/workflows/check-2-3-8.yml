@@ -2,10 +2,6 @@ name: 2.3.8 Приёмка прибора
 
 on:
   push:
-    paths:
-      - '231-firmware-template/**'
-      - 'libs/**'
-      - '.github/workflows/check-2-3-8.yml'
   workflow_dispatch:
 
 concurrency:
