@@ -4,6 +4,7 @@
 #include "pi-task/pi-task.h"
 #include "device/device.h"
 #include "systime/systime.h"
+#include "profiling/profiling.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -68,6 +69,24 @@ static void cmd_pi(const command_t *cmd) {
     else printf("pi: running\n");
 }
 
+static void cmd_profiling(const command_t *cmd) {
+#if PROFILING_ENABLED
+    for (uint32_t i = 0; i < 5; i++) {
+        profiling_result_t r;
+        if (profiling_get(i, &r)) printf("%-10s count %u mean %.2f us max %u us\n", r.name, r.count, r.count ? (float)r.sum_us / r.count : 0.0, r.max_us);
+    }
+#else
+    printf("profiling is disabled in this build\n");
+#endif
+}
+
+static void cmd_profiling_reset(const command_t *cmd) {
+#if PROFILING_ENABLED
+    profiling_reset();
+#endif
+    printf("profiling reset\n");
+}
+
 const api_command_t api_commands[] = {
     { "led_enable", "turn led on", cmd_led_enable },
     { "led_disable", "turn led off", cmd_led_disable },
@@ -78,5 +97,7 @@ const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "pi_start", "pi_start [terms]", cmd_pi_start },
     { "pi", "pi result", cmd_pi },
+    { "profiling", "profiling results", cmd_profiling },
+    { "profiling_reset", "reset profiling", cmd_profiling_reset },
 };
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

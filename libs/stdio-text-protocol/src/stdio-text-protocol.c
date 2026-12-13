@@ -57,7 +57,7 @@ const command_t *stdio_text_protocol_handle(void) {
         if (len > 0) {
             len--;
             truncated = false;
-            printf("\b \b");
+            putchar('\b'); putchar(' '); putchar('\b');
         }
         return NULL;
     }
