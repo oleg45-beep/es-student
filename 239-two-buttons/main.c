@@ -21,9 +21,8 @@ int main(void) {
     profiling_stopwatch_init(SW_PI, "pi");
     
     led_task_init();
-    button_task_init(PLATFORM_BUTTON_LED, led_task_next_state);
-    button_task_init_long(PLATFORM_BUTTON_LED, led_task_blink); 
-    button_task_init(PLATFORM_BUTTON_PERIOD, led_task_next_period);
+    button_task_init(PLATFORM_BUTTON_LED, led_task_next_state, led_task_blink);
+    button_task_init(PLATFORM_BUTTON_PERIOD, led_task_next_period, NULL);
     
     while (1) {
         profiling_start(SW_LOOP);

@@ -14,16 +14,12 @@ static button_task_callback_t short_callbacks[MAX_BUTTONS];
 static button_task_callback_t long_callbacks[MAX_BUTTONS];
 static bool long_reported[MAX_BUTTONS];
 
-void button_task_init(uint32_t id, button_task_callback_t on_press) {
+void button_task_init(uint32_t id, button_task_callback_t on_press, button_task_callback_t on_long_press) {
     states[id] = BTN_RELEASED;
     counts[id] = 0;
     short_callbacks[id] = on_press;
-    long_callbacks[id] = NULL;
-    long_reported[id] = false;
-}
-
-void button_task_init_long(uint32_t id, button_task_callback_t on_long_press) {
     long_callbacks[id] = on_long_press;
+    long_reported[id] = false;
 }
 
 void button_task_handle(void) {
