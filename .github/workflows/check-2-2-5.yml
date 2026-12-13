@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - '221-command-time/**'
-      - '.github/workflows/check-2-2-4.yml'
+      - '.github/workflows/check-2-2-5.yml'
   workflow_dispatch:
 
 concurrency:
@@ -13,6 +13,6 @@ concurrency:
 
 jobs:
   check:
-    uses: ant-lab-ru/es-test/.github/workflows/check-2-2-4.yml@master
+    uses: ant-lab-ru/es-test/.github/workflows/check-2-2-5.yml@master
     secrets:
       ES_ACCOUNT_SECRET: ${{ secrets.ES_ACCOUNT_SECRET }}
