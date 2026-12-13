@@ -5,7 +5,6 @@
 #define BUTTON_LED_PIN 15
 #define BUTTON_PERIOD_PIN 14
 
-// Проверка ищет перечисление именно в .c файле
 typedef enum { PLATFORM_BUTTON_LED, PLATFORM_BUTTON_PERIOD } platform_button_t;
 
 void platform_init(void) {
