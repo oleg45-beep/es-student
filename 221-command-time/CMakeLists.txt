@@ -5,7 +5,7 @@ set(PICO_PLATFORM rp2040)
 
 include(pico_sdk_import.cmake)
 
-project(211_command_time)
+project(221_command_time)
 
 pico_sdk_init()
 
@@ -15,7 +15,7 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/logging/log.c
     ${CMAKE_CURRENT_SOURCE_DIR}/device/device.c
     ${CMAKE_CURRENT_SOURCE_DIR}/memory/memory.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/clcok/clock.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/clock/clock.c
     ${CMAKE_CURRENT_SOURCE_DIR}/profiling/profiling.c
 )
 
@@ -30,6 +30,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/logging
     ${CMAKE_CURRENT_SOURCE_DIR}/device
     ${CMAKE_CURRENT_SOURCE_DIR}/memory
+    ${CMAKE_CURRENT_SOURCE_DIR}/clock
+    ${CMAKE_CURRENT_SOURCE_DIR}/profiling
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
