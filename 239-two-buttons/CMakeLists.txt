@@ -9,7 +9,7 @@ add_compile_options(-Wall)
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
 add_library(platform STATIC platform/platform.c)
-target_include_directories(platform PUBLIC platform)
+target_include_directories(platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/platform)
 target_link_libraries(platform PRIVATE pico_stdlib)
 
 add_library(logic STATIC
