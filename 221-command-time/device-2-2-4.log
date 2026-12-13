@@ -17,4 +17,6 @@
    6.550 <-- iteration avg 2.63 us, max 4699216 us
    7.000 --> main_time_exec
    7.050 <-- iteration avg 2.41 us, max 608 us
-итог: отправлено команд 6, принято строк 7
+   7.500 --> main_time_exec
+   7.550 <-- iteration avg 2.42 us, max 609 us
+итог: отправлено команд 7, принято строк 8
