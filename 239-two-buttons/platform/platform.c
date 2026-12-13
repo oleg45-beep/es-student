@@ -19,5 +19,5 @@ void platform_led_set(bool on) { gpio_put(LED_PIN, on); }
 
 bool platform_button_read(platform_button_t button) {
     if (button == PLATFORM_BUTTON_LED) return !gpio_get(BUTTON_LED_PIN);
-    else return !gpio_get(BUTTON_PERIOD_PIN);
+    else return !gpio_get(BUTTON_PERIOD_PIN); // вывод второй кнопки
 }

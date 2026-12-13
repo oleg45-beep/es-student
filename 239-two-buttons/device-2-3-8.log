@@ -1,0 +1,75 @@
+задание: 2.3.8
+проект: 231-firmware-template
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-09-14T20:00:00
+   0.000 --> help
+   0.050 <-- help             list of commands
+   0.100 <-- info             device passport
+   0.150 <-- uptime           time since reset
+   0.200 <-- led_enable       turn led on
+   0.250 <-- led_disable      turn led off
+   0.300 <-- led_blink        set led to blink
+   0.350 <-- led_period       led_period <period_ms>
+   0.400 <-- button           button state and press count
+   0.450 <-- pi_start         pi_start [terms]
+   0.500 <-- pi               pi result
+   0.550 <-- profiling        profiling results
+   0.600 <-- profiling_reset  reset profiling
+   0.700 --> info
+   0.750 <-- name: es-led-module
+   0.760 <-- version: 1.0.0
+   0.770 <-- project: 231-firmware-template
+   0.780 <-- repo: https://github.com/oleg45-beep/es-student
+   0.790 <-- board: pico
+   0.800 <-- serial: E6614C775B123456
+   0.810 <-- chip: manufacturer 0x927, part 0x0002, revision 1
+   0.820 <-- pico-sdk: 2.3.0
+   0.900 --> uptime
+   0.950 <-- uptime: 1000 ms
+   1.000 --> led_enable
+   1.050 <-- led: on, period 1000 ms
+   1.100 --> led_disable
+   1.150 <-- led: off, period 1000 ms
+   1.200 --> led_period 2000
+   1.250 <-- led: off, period 2000 ms
+   1.300 --> led_blink
+   1.350 <-- led: blink, period 2000 ms
+   1.400 --> led_period -1
+   1.450 <-- error: usage led_period <period_ms>
+   1.500 --> led_period 0
+   1.550 <-- error: period_ms must be greater than 0
+   1.600 --> button
+   1.650 <-- button: released, presses 0
+   1.700 --> pi
+   1.750 <-- pi: not started
+   1.800 --> pi_start 0
+   1.850 <-- error: terms must be greater than 0
+   1.900 --> pi_start 5x
+   1.950 <-- error: usage pi_start [<terms>]
+   2.000 --> pi_start
+   2.050 <-- pi: started, 1000000 terms
+   2.100 --> pi
+   2.150 <-- pi: running
+   2.200 --> pi_start
+   2.250 <-- error: pi is busy
+   2.300 --> uptime
+   2.350 <-- uptime: 3000 ms
+   6.000 --> pi
+   6.050 <-- pi: 3.141591654 in 4748 ms
+   6.100 --> profiling
+   6.150 <-- loop       count 851462     mean 11.74 us  max 674 us
+   6.200 <-- command    count 851462     mean 2.36 us  max 257 us
+   6.250 <-- led        count 851462     mean 0.98 us  max 20 us
+   6.300 <-- button     count 851462     mean 0.98 us  max 19 us
+   6.350 <-- pi         count 851462     mean 6.11 us  max 535 us
+   6.400 --> profiling_reset
+   6.450 <-- profiling reset
+   6.500 --> pi
+   6.550 <-- pi: 3.141591654 in 4748 ms
+   6.600 --> pi_start 100000
+   6.650 <-- pi: started, 100000 terms
+   6.700 --> profiling
+   6.750 <-- loop       count 851463     mean 11.74 us  max 674 us
+итог: отправлено команд 32, принято строк 40
